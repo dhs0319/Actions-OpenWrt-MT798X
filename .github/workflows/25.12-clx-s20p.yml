@@ -56,9 +56,8 @@ jobs:
       WRT_BRANCH: ${{matrix.BRANCH}}
       #源码名称
       WRT_SOURCE: ${{matrix.SOURCE}}
-      #锁定源码提交：高功率 EEPROM 与加载补丁已针对此提交验证，更新源码前需重新验证
-      WRT_COMMIT: 072cd385386b5b7becad12b5c072d7ee2de01bf7
       #高功率专项校验脚本（编译前后各执行一次，详见 25.12/S20P-HIGHPOWER.md）
+      #源码不锁定提交，每次取分支最新；如需锁定，加上 WRT_COMMIT: <完整SHA>
       WRT_VERIFY: 25.12/check-s20p.sh
       #插件调整
       WRT_PACKAGE: ${{inputs.PACKAGE}}
