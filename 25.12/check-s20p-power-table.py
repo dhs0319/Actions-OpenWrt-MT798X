@@ -44,6 +44,11 @@ def main():
         if len(candidates) != 1:
             raise SystemExit(f'Expected one installed EEPROM in target rootfs, got {candidates}')
         report['installed'] = verify_blob(candidates[0])
+        # 默认开启 2.4G/5G WiFi 的首次开机脚本（由 Scripts/Handles.sh 生成）必须进入固件
+        wifi = list((tree / 'build_dir').glob('target-*/root-mediatek/etc/uci-defaults/99-mtwifi-default-enable'))
+        if len(wifi) != 1:
+            raise SystemExit(f'Expected one 99-mtwifi-default-enable in target rootfs, got {wifi}')
+        report['wifi_default_enable'] = str(wifi[0])
     elif mode != 'source':
         raise SystemExit('Mode must be source or rootfs')
     print(json.dumps(report, indent=2))
