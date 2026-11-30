@@ -18,7 +18,7 @@ cat "$WORKSPACE/Config/$WRT_CONFIG.txt" "$WORKSPACE/Config/GENERAL.txt" > "$SEED
 case "${1:-}" in
 config)
 	python3 "$HERE/check-s20p-power-table.py" source .
-	python3 "$HERE/check-s20p-highpower.py" config .config "$SEED"
+	python3 "$HERE/check-s20p-highpower.py" config .config "$SEED" .
 	;;
 image)
 	python3 "$HERE/check-s20p-highpower.py" image bin/targets/mediatek/filogic "$SEED"
