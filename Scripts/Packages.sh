@@ -67,7 +67,7 @@ UPDATE_PACKAGE "viking" "VIKINGYFY/packages" "" "" "axonhub gecoosac sing-box lu
 UPDATE_PACKAGE "luci-app-poweroffdevice" "sirpdboy/luci-app-poweroffdevice" ""
 UPDATE_PACKAGE "luci-app-owq-wol" "isalikai/luci-app-owq-wol" ""
 UPDATE_PACKAGE "lucky" "gdy666/luci-app-lucky" ""
-UPDATE_PACKAGE "openlist2" "sbwml/luci-app-openlist2" ""
+# UPDATE_PACKAGE "openlist2" "sbwml/luci-app-openlist2" ""
 UPDATE_PACKAGE "rtp2httpd" "stackia/rtp2httpd" ""
 UPDATE_PACKAGE "luci-app-watchdog" "sirpdboy/luci-app-watchdog" ""
 UPDATE_PACKAGE "luci-app-taskplan" "sirpdboy/luci-app-taskplan" ""
