@@ -226,7 +226,14 @@ CONFIG_PACKAGE_libcap-bin=y
 
 CONFIG_PACKAGE_kmod-nft-nat=y
 CONFIG_PACKAGE_kmod-nft-queue=y
-CONFIG_PACKAGE_kmod-nft-masq=y
+# OpenWrt 25.12 中 nft_masq.ko 已包含在 kmod-nft-nat 内，无独立 kmod-nft-masq 包
+# CONFIG_PACKAGE_kmod-nft-masq is not set
+
+# 高功率源码自带 SONiC FullCone NAT（位于 nf_nat_core 与 nft_masq.ko，随 kmod-nft-nat 提供）
+# 同时启用 kmod-nft-fullcone / kmod-ipt-fullconenat 会造成 nft "fullcone" 表达式注册冲突，必须保持关闭
+CONFIG_PACKAGE_nftables-json=y
+# CONFIG_PACKAGE_kmod-nft-fullcone is not set
+# CONFIG_PACKAGE_kmod-ipt-fullconenat is not set
 
 # =========================================================
 # Conntrack 增强
