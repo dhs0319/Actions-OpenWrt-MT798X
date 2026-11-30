@@ -356,7 +356,7 @@ jobs:
       - name: Release Firmware
         uses: softprops/action-gh-release@master
         with:
-          tag_name: ${{env.WRT_CONFIG}}-${{env.WRT_INFO}}-${{env.WRT_BRANCH}}-${{env.WRT_DATE}}
+          tag_name: ${{env.WRT_CONFIG}}-immortalwrt-${{env.WRT_DATE}}
           files: ./wrt/upload/*.*
           body: |
             请根据自己的机型选择对应的 Factory 或 Sysupgrade 固件！
