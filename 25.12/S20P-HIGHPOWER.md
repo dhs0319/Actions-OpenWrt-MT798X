@@ -3,8 +3,19 @@
 The highpower workflow (`25.12-clx-s20p.yml`, which calls `WRT-CORE.yml`) builds
 from `Config/CLX-S20P.txt` plus `Config/GENERAL.txt`. `CLX-S20P.txt` directly
 selects the `mt7986-fw-20240823` firmware bundle and the high-power radio
-options. The workflow pins the source commit (`WRT_COMMIT`) and runs
-`25.12/check-s20p.sh` (`WRT_VERIFY`) before and after the build.
+options. The workflow follows the latest commit of the source branch (set
+`WRT_COMMIT` in the workflow to pin one) and runs `25.12/check-s20p.sh`
+(`WRT_VERIFY`) before and after the build.
+
+The checks cover:
+
+- the high-power radio selections and the EEPROM blob (size and SHA-256);
+- the SONiC FullCone NAT patches shipped by the source (patch markers are
+  verified), and that `kmod-nft-fullcone` / `kmod-ipt-fullconenat` stay disabled
+  because they conflict with the built-in implementation;
+- that `Scripts/Handles.sh` produced `99-mtwifi-default-enable` and that it is
+  installed in the target rootfs (default 2.4G/5G Wi-Fi, open networks named
+  `ImmortalWrt-2.4G` / `ImmortalWrt-5G`; set a password after first boot).
 
 ## Verified configuration gap
 
